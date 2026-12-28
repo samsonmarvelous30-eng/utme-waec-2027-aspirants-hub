@@ -3459,50 +3459,61 @@ e:"Radioactivity is the spontaneous decay of unstable nuclei."
   {q:"Nínú ẹ̀kọ́ ìwé-kíkà Yorùbá, kí ni 'àtúnṣe ìkọ̀wé' (editing/proofreading) ń ṣe?",o:["Ó ń ṣàtúnṣe àmì ohùn, ìkọ̀wé, àti ìṣọ̀kan gbólóhùn","Ó ń pa ìtàn rẹ́","Ó ń yọ orúkọ kúrò","Ó ń pọ̀ sí ìjà"],a:0,t:"Ìkọ̀wé",d:"hard",e:"Ìṣọ̀kan àmì ohùn àti ìkọ̀wé ń mú kí ìwé dáńgájíá."},
   {q:"Kí ni ìtumọ̀ 'Ìfaradà' nínú ìtàn ìgbésí-ayé?",o:["Ìfarada ìpèníjà àti ìtẹ̀síwájú sí àfojúsùn láìka ìṣòro sí","Ìkọ̀sílẹ̀","Ìbínú","Ìgbàgbé"],a:0,t:"Ìwà Rere",d:"hard",e:"Ìfaradà jẹ́ ẹ̀kọ́ pàtàkì nínú àwọn ìtàn àṣeyọrí."}
 ];
-
 var subjects = {
-  "Mathematics": mathematics
+  "Mathematics": mathematics,
+  "English Language": english,
+  "Biology": biology,
+  "Chemistry": chemistry,
+  "Physics": physics,
+  "Government": government,
+  "Economics": economics,
+  "Agricultural Science": agricultural,
+  "Literature in English": literature,
+  "Geography": geography,
+  "Civic Education": civic,
+  "Computer Studies": computer,
+  "CRS": crs,
+  "Yoruba": yoruba
 };
 
 var currentSubject = "";
-  var practiceMode = "full";
+var practiceMode = "full";
 var activeQuestions = [];
 var currentQuestion = 0;
 var score = 0;
 var answers = [];
-  var timeLeft = 30 * 60;
+var timeLeft = 30 * 60;
 var timerInterval = null;
-  function startTimer(){
+
+function startTimer() {
   clearInterval(timerInterval);
 
-  if(practiceMode === "full"){
-  timeLeft = 30 * 60;
-}else{
-  timeLeft = 10 * 60;
+  if (practiceMode === "full") {
+    timeLeft = 30 * 60;
+  } else {
+    timeLeft = 10 * 60;
   }
 
   var timer = document.getElementById("timer");
 
-  function updateTimer(){
+  function updateTimer() {
     var minutes = Math.floor(timeLeft / 60);
     var seconds = timeLeft % 60;
-timer.textContent =
-  "Time: " +
-  String(minutes).padStart(2, "0") +
-  ":" +
-  String(seconds).padStart(2, "0");
+    timer.textContent =
+      "Time: " +
+      String(minutes).padStart(2, "0") +
+      ":" +
+      String(seconds).padStart(2, "0");
 
-if(timeLeft <= 5 * 60){
-  timer.style.color = "#dc3545";
-}else{
-  timer.style.color = "#123b70";
-}
+    if (timeLeft <= 5 * 60) {
+      timer.style.color = "#dc3545";
+    } else {
+      timer.style.color = "#123b70";
+    }
 
-    if(timeLeft <= 0){
+    if (timeLeft <= 0) {
       clearInterval(timerInterval);
-
       alert("Time is up! Your answers will now be submitted.");
-
       calculateScore();
       return;
     }
@@ -3512,7 +3523,7 @@ if(timeLeft <= 5 * 60){
 
   updateTimer();
   timerInterval = setInterval(updateTimer, 1000);
-  }
+}
 
 var home = document.getElementById("home");
 var quiz = document.getElementById("quiz");
@@ -3523,113 +3534,103 @@ var questionNumber = document.getElementById("questionNumber");
 var questionText = document.getElementById("questionText");
 var optionsBox = document.getElementById("options");
 var questionNav = document.getElementById("questionNav");
-  var answeredCount = document.getElementById("answeredCount");
+var answeredCount = document.getElementById("answeredCount");
 var nextBtn = document.getElementById("nextBtn");
 var backBtn = document.getElementById("backBtn");
 
 var scoreText = document.getElementById("scoreText");
 var resultMessage = document.getElementById("resultMessage");
-  var reviewBox = document.getElementById("reviewBox");
+var reviewBox = document.getElementById("reviewBox");
 var restartBtn = document.getElementById("restartBtn");
-  var quizHomeBtn = document.getElementById("quizHomeBtn");
-  var retryBtn = document.getElementById("retryBtn");
-  var wrongBtn = document.getElementById("wrongBtn");
+var quizHomeBtn = document.getElementById("quizHomeBtn");
+var retryBtn = document.getElementById("retryBtn");
+var wrongBtn = document.getElementById("wrongBtn");
 
 var subjectButtons = document.querySelectorAll(".subject-btn");
 var practiceButtons = document.querySelectorAll(".practice-mode");
 
-practiceButtons.forEach(function(button){
-  button.addEventListener("click", function(){
-
-    practiceButtons.forEach(function(item){
+practiceButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    practiceButtons.forEach(function (item) {
       item.classList.remove("active");
     });
 
     this.classList.add("active");
-
     practiceMode = this.getAttribute("data-mode");
   });
 });
-subjectButtons.forEach(function(button){
 
-  button.addEventListener("click", function(){
-
+subjectButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
     var subject = button.getAttribute("data-subject");
+    if (!subject) return;
 
-    if(subject === "Mathematics"){
+    if (subject === "Mathematics") {
       startQuiz(subject, mathematics);
       return;
     }
-if(subject === "English Language"){
-  startQuiz("English Language", english);
-  return;
-}
+    if (subject === "English Language") {
+      startQuiz("English Language", english);
+      return;
+    }
+    if (subject === "Biology") {
+      startQuiz("Biology", biology);
+      return;
+    }
+    if (subject === "Chemistry") {
+      startQuiz("Chemistry", chemistry);
+      return;
+    }
+    if (subject === "Physics") {
+      startQuiz("Physics", physics);
+      return;
+    }
+    if (subject === "Government") {
+      startQuiz("Government", government);
+      return;
+    }
+    if (subject === "Economics") {
+      startQuiz("Economics", economics);
+      return;
+    }
+    if (subject === "Agricultural Science") {
+      startQuiz("Agricultural Science", agricultural);
+      return;
+    }
+    if (subject === "Literature in English") {
+      startQuiz("Literature in English", literature);
+      return;
+    }
+    if (subject === "Geography") {
+      startQuiz("Geography", geography);
+      return;
+    }
+    if (subject === "Civic Education") {
+      startQuiz("Civic Education", civic);
+      return;
+    }
+    if (subject === "Computer Studies") {
+      startQuiz("Computer Studies", computer);
+      return;
+    }
+    if (subject === "CRS") {
+      startQuiz("CRS", crs);
+      return;
+    }
+    if (subject === "Yoruba") {
+      if (typeof yoruba !== "undefined") {
+        startQuiz("Yoruba", yoruba);
+      } else {
+        alert("Yoruba questions will be added in the next part.");
+      }
+      return;
+    }
 
-if(subject === "Biology"){
-  startQuiz("Biology", biology);
-  return;
-}
-
-if(subject === "Chemistry"){
-  startQuiz("Chemistry", chemistry);
-  return;
-}
-
-if(subject === "Physics"){
-  startQuiz("Physics", physics);
-  return;
-}
-
-if(subject === "Government"){
-  startQuiz("Government", government);
-  return;
-}
-
-if(subject === "Economics"){
-  startQuiz("Economics", economics);
-  return;
-}
-
-if(subject === "Agricultural Science"){
-  startQuiz("Agricultural Science", agricultural);
-  return;
-}
-
-if(subject === "Literature in English"){
-  startQuiz("Literature in English", literature);
-  return;
-}
-   if(subject === "Geography"){
-  startQuiz("Geography", geography);
-  return;
-}
-
-if(subject === "Civic Education"){
-  startQuiz("Civic Education", civic);
-  return;
-}
-
-if(subject === "Computer Studies"){
-  startQuiz("Computer Studies", computer);
-  return;
-}
-
-if(subject === "CRS"){
-  startQuiz("CRS", crs);
-  return;
-}
- if(subject === "Yoruba"){
-  startQuiz("Yoruba", yoruba);
-  return;
- 
-  }
     alert(subject + " will be added in the next part.");
   });
-
-
 });
-async function startQuiz(subject, questions){
 
+async function startQuiz(subject, questions) {
   if (window.studentAuthReady) {
     await window.studentAuthReady;
   }
@@ -3639,212 +3640,171 @@ async function startQuiz(subject, questions){
     home.style.display = "block";
     quiz.style.display = "none";
     result.style.display = "none";
-    document.getElementById("accountSection").scrollIntoView({
-      behavior: "smooth"
-    });
+    var accountSection = document.getElementById("accountSection");
+    if (accountSection) {
+      accountSection.scrollIntoView({ behavior: "smooth" });
+    }
     return;
   }
 
   currentSubject = subject;
-  if(practiceMode === "quick"){
-  activeQuestions = questions.slice(0,20);
-}else if(practiceMode === "random"){
-  activeQuestions = questions.slice();
+  if (practiceMode === "quick") {
+    activeQuestions = questions.slice(0, 20);
+  } else if (practiceMode === "random") {
+    activeQuestions = questions.slice();
 
-  for(var i = activeQuestions.length - 1; i > 0; i--){
-    var j = Math.floor(Math.random() * (i + 1));
+    for (var i = activeQuestions.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = activeQuestions[i];
+      activeQuestions[i] = activeQuestions[j];
+      activeQuestions[j] = temp;
+    }
 
-    var temp = activeQuestions[i];
-    activeQuestions[i] = activeQuestions[j];
-    activeQuestions[j] = temp;
-  }
-
-  activeQuestions = activeQuestions.slice(0,20);
-}else{
-  activeQuestions = questions.slice(0,60);
+    activeQuestions = activeQuestions.slice(0, 20);
+  } else {
+    activeQuestions = questions.slice(0, 60);
   }
 
   currentQuestion = 0;
   score = 0;
   answers = [];
-  
-  
-  
 
   home.style.display = "none";
   result.style.display = "none";
   quiz.style.display = "block";
-subjectTitle.textContent = subject;
+  subjectTitle.textContent = subject;
 
-startTimer();
-
-showQuestion();
+  startTimer();
+  showQuestion();
 }
 
-function showQuestion(){
-
+function showQuestion() {
   var item = activeQuestions[currentQuestion];
 
   questionNumber.textContent =
-    "Question " + (currentQuestion + 1) +
-    " of " + activeQuestions.length;
-  var answeredTotal = 0;
-
-for(var a = 0; a < activeQuestions.length; a++){
-  if(answers[a] !== undefined){
-    answeredTotal++;
-  }
-}
-
-answeredCount.textContent =
-  "Answered: " + answeredTotal +
-  " / " + activeQuestions.length;
-
-  var progressBar = document.getElementById("progressBar");
-  var progressText = document.getElementById("progressText");
-
-  var progress =
-    ((currentQuestion + 1) / activeQuestions.length) * 100;
-
-  progressBar.style.width = progress + "%";
-
-  progressText.textContent =
-    Math.round(progress) + "%";
-
-  questionText.textContent = item.q;
-  
-questionNav.innerHTML = "";
-
-for(var n = 0; n < activeQuestions.length; n++){
-
-  var numberButton = document.createElement("button");
-
-  numberButton.textContent = n + 1;
-
-  if(n === currentQuestion){
-    numberButton.classList.add("current");
-  }
-
-  if(answers[n] !== undefined){
-    numberButton.classList.add("answered");
-  }
-
-  numberButton.addEventListener("click", function(){
-
-    var selectedNumber = parseInt(this.textContent) - 1;
-
-    currentQuestion = selectedNumber;
-
-    showQuestion();
-  });
-
-  questionNav.appendChild(numberButton);
-}
-  optionsBox.innerHTML = "";
-
-  for(var i = 0; i < item.o.length; i++){
-
-    var button = document.createElement("button");
-
-    button.className = "option";
-    button.textContent = item.o[i];
-
-    if(answers[currentQuestion] === i){
-      button.classList.add("selected");
-    }
-
-    button.addEventListener("click", function(){
-
-      var allOptions =
-        optionsBox.querySelectorAll(".option");
-
-      allOptions.forEach(function(option){
-        option.classList.remove("selected");
-      });
-
-      this.classList.add("selected");
-
-      answers[currentQuestion] =
-        Array.from(allOptions).indexOf(this);
-var answeredTotal = 0;
-
-for(var x = 0; x < activeQuestions.length; x++){
-  if(answers[x] !== undefined){
-    answeredTotal++;
-  }
-}
-
-answeredCount.textContent =
-  "Answered: " + answeredTotal +
-  " / " + activeQuestions.length;
-    });
-
-    optionsBox.appendChild(button);
-    
-  }
-
-  backBtn.disabled = currentQuestion === 0;
-
-  if(currentQuestion === activeQuestions.length - 1){
-    nextBtn.textContent = "Submit";
-  }else{
-    nextBtn.textContent = "Next";
-  }
-}
-
-nextBtn.addEventListener("click", function(){
-
-  if(answers[currentQuestion] === undefined){
-    alert("Please select an answer first.");
-    return;
-  }
-
-  if(currentQuestion === activeQuestions.length - 1){
+    "Question " + (currentQuestion + 1) + " of " + activeQuestions.length;
 
   var answeredTotal = 0;
-
-  for(var a = 0; a < activeQuestions.length; a++){
-    if(answers[a] !== undefined){
+  for (var a = 0; a < activeQuestions.length; a++) {
+    if (answers[a] !== undefined) {
       answeredTotal++;
     }
   }
 
-var confirmSubmit = confirm(
-  "Submit your practice?\n\n" +
-  "You have answered " + answeredTotal +
-  " / " + activeQuestions.length +
-  " questions.\n\n" +
-  "Your score will be calculated after submission."
-);
+  answeredCount.textContent =
+    "Answered: " + answeredTotal + " / " + activeQuestions.length;
 
-  if(confirmSubmit){
-    calculateScore();
+  var progressBar = document.getElementById("progressBar");
+  var progressText = document.getElementById("progressText");
+
+  var progress = ((currentQuestion + 1) / activeQuestions.length) * 100;
+  progressBar.style.width = progress + "%";
+  progressText.textContent = Math.round(progress) + "%";
+
+  questionText.textContent = item.q;
+
+  questionNav.innerHTML = "";
+  for (var n = 0; n < activeQuestions.length; n++) {
+    var numberButton = document.createElement("button");
+    numberButton.textContent = n + 1;
+
+    if (n === currentQuestion) {
+      numberButton.classList.add("current");
+    }
+    if (answers[n] !== undefined) {
+      numberButton.classList.add("answered");
+    }
+
+    numberButton.addEventListener("click", function () {
+      var selectedNumber = parseInt(this.textContent, 10) - 1;
+      currentQuestion = selectedNumber;
+      showQuestion();
+    });
+
+    questionNav.appendChild(numberButton);
   }
 
-  return;
+  optionsBox.innerHTML = "";
+  for (var i = 0; i < item.o.length; i++) {
+    var button = document.createElement("button");
+    button.className = "option";
+    button.textContent = item.o[i];
+
+    if (answers[currentQuestion] === i) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click", function () {
+      var allOptions = optionsBox.querySelectorAll(".option");
+      allOptions.forEach(function (option) {
+        option.classList.remove("selected");
+      });
+
+      this.classList.add("selected");
+      answers[currentQuestion] = Array.from(allOptions).indexOf(this);
+
+      var answeredTotal = 0;
+      for (var x = 0; x < activeQuestions.length; x++) {
+        if (answers[x] !== undefined) {
+          answeredTotal++;
+        }
+      }
+
+      answeredCount.textContent =
+        "Answered: " + answeredTotal + " / " + activeQuestions.length;
+    });
+
+    optionsBox.appendChild(button);
+  }
+
+  backBtn.disabled = currentQuestion === 0;
+  nextBtn.textContent =
+    currentQuestion === activeQuestions.length - 1 ? "Submit" : "Next";
+}
+
+nextBtn.addEventListener("click", function () {
+  if (answers[currentQuestion] === undefined) {
+    alert("Please select an answer first.");
+    return;
+  }
+
+  if (currentQuestion === activeQuestions.length - 1) {
+    var answeredTotal = 0;
+    for (var a = 0; a < activeQuestions.length; a++) {
+      if (answers[a] !== undefined) {
+        answeredTotal++;
+      }
+    }
+
+    var confirmSubmit = confirm(
+      "Submit your practice?\n\n" +
+      "You have answered " + answeredTotal + " / " + activeQuestions.length + " questions.\n\n" +
+      "Your score will be calculated after submission."
+    );
+
+    if (confirmSubmit) {
+      calculateScore();
+    }
+    return;
   }
 
   currentQuestion++;
   showQuestion();
 });
 
-backBtn.addEventListener("click", function(){
-
-  if(currentQuestion > 0){
+backBtn.addEventListener("click", function () {
+  if (currentQuestion > 0) {
     currentQuestion--;
     showQuestion();
   }
-
 });
 
-function calculateScore(){
-
+function calculateScore() {
   clearInterval(timerInterval);
 
   score = 0;
-
-  for(var i = 0; i < activeQuestions.length; i++){
-    if(answers[i] === activeQuestions[i].a){
+  for (var i = 0; i < activeQuestions.length; i++) {
+    if (answers[i] === activeQuestions[i].a) {
       score++;
     }
   }
@@ -3852,122 +3812,147 @@ function calculateScore(){
   quiz.style.display = "none";
   result.style.display = "block";
 
-  var percentage = Math.round(
-  (score / activeQuestions.length) * 100
-);
+  var percentage = Math.round((score / activeQuestions.length) * 100);
   var performanceMessage = "";
 
-if(percentage >= 80){
-  performanceMessage = "Excellent performance! Keep it up.";
-}else if(percentage >= 60){
-  performanceMessage = "Good performance! Keep practising.";
-}else if(percentage >= 50){
-  performanceMessage = "Fair performance. You can improve with more practice.";
-}else{
-  performanceMessage = "Keep practising. Review your mistakes and try again.";
-}
+  if (percentage >= 80) {
+    performanceMessage = "Excellent performance! Keep it up.";
+  } else if (percentage >= 60) {
+    performanceMessage = "Good performance! Keep practising.";
+  } else if (percentage >= 50) {
+    performanceMessage = "Fair performance. You can improve with more practice.";
+  } else {
+    performanceMessage = "Keep practising. Review your mistakes and try again.";
+  }
 
-scoreText.textContent =
-  score + " / " + activeQuestions.length +
-  " (" + percentage + "%)";
+  scoreText.textContent =
+    score + " / " + activeQuestions.length + " (" + percentage + "%)";
+
   var accuracyText = document.createElement("p");
-
-accuracyText.textContent =
-  "Accuracy: " + percentage + "%";
-
-accuracyText.style.fontSize = "18px";
-accuracyText.style.fontWeight = "bold";
-accuracyText.style.marginTop = "8px";
-
-
+  accuracyText.textContent = "Accuracy: " + percentage + "%";
+  accuracyText.style.fontSize = "18px";
+  accuracyText.style.fontWeight = "bold";
+  accuracyText.style.marginTop = "8px";
   scoreText.appendChild(accuracyText);
+
+  var existingPerformanceText = document.getElementById("performanceText");
+  if (existingPerformanceText) {
+    existingPerformanceText.remove();
+  }
   var performanceText = document.createElement("p");
+  performanceText.id = "performanceText";
+  performanceText.textContent = performanceMessage;
+  performanceText.style.fontSize = "16px";
+  performanceText.style.marginTop = "8px";
+  result.insertBefore(performanceText, reviewBox);
 
-performanceText.textContent = performanceMessage;
-
-performanceText.style.fontSize = "16px";
-performanceText.style.marginTop = "8px";
-
-result.insertBefore(
-  performanceText,
-  reviewBox
-);
   var wrongAnswers = activeQuestions.length - score;
-if (window.saveQuizResult) {
-  window.saveQuizResult(
-    currentSubject,
-    score,
-    activeQuestions.length
-  );
- }
-resultMessage.textContent =
-    "Correct: " + score +
-    " | Wrong: " + wrongAnswers;
+  if (window.saveQuizResult) {
+    window.saveQuizResult(currentSubject, score, activeQuestions.length);
+  }
 
+  resultMessage.textContent = "Correct: " + score + " | Wrong: " + wrongAnswers;
   reviewBox.innerHTML = "";
 
-  for(var r = 0; r < activeQuestions.length; r++){
-
+  for (var r = 0; r < activeQuestions.length; r++) {
     var reviewItem = document.createElement("div");
-
     reviewItem.style.background = "#f5f7fa";
     reviewItem.style.padding = "15px";
     reviewItem.style.marginBottom = "12px";
     reviewItem.style.borderRadius = "10px";
     reviewItem.style.textAlign = "left";
-    if(answers[r] === activeQuestions[r].a){
-  reviewItem.classList.add("review-correct");
-}else{
-  reviewItem.classList.add("review-wrong");
+
+    if (answers[r] === activeQuestions[r].a) {
+      reviewItem.classList.add("review-correct");
+    } else {
+      reviewItem.classList.add("review-wrong");
     }
 
     var question = document.createElement("p");
     question.style.fontWeight = "bold";
-    question.textContent =
-      (r + 1) + ". " + activeQuestions[r].q;
+    question.textContent = (r + 1) + ". " + activeQuestions[r].q;
 
     var yourAnswer = document.createElement("p");
-
-    if(answers[r] !== undefined){
-      yourAnswer.textContent =
-        "Your answer: " + activeQuestions[r].o[answers[r]];
-    }else{
-      yourAnswer.textContent =
-        "Your answer: Not answered";
-    }
+    yourAnswer.textContent =
+      answers[r] !== undefined
+        ? "Your answer: " + activeQuestions[r].o[answers[r]]
+        : "Your answer: Not answered";
 
     var correctAnswer = document.createElement("p");
     correctAnswer.textContent =
-      "Correct answer: " +
-      activeQuestions[r].o[activeQuestions[r].a];
-       var explanation = document.createElement("p");
+      "Correct answer: " + activeQuestions[r].o[activeQuestions[r].a];
+
+    var explanation = document.createElement("p");
 
     if (activeQuestions[r].e) {
       explanation.textContent = "Explanation: " + activeQuestions[r].e;
     } else {
       var correct = activeQuestions[r].o[activeQuestions[r].a];
-      var fallbackBySubject = {
-        "Mathematics": "Check the calculation carefully and review the mathematical principle used in this question.",
-        "English Language": "The answer is determined by the meaning, usage, or grammatical rule tested in the question.",
-        "Biology": "This follows the biological principle or concept being tested.",
-        "Chemistry": "This follows the chemical principle, reaction, property, or concept tested.",
-        "Physics": "Apply the relevant physics law, formula, or principle to understand the answer.",
-        "Government": "This relates to the government, political system, institution, or civic concept tested.",
-        "Economics": "This follows the economic principle or concept being tested.",
-        "Agricultural Science": "This relates to the agricultural principle or farming practice tested.",
-        "Literature in English": "This is based on the literary work, literary device, character, theme, or concept being tested.",
-        "Geography": "This relates to the geographical feature, process, location, or concept tested.",
-        "Civic Education": "This relates to the civic principle, right, duty, responsibility, or concept tested.",
-        "Computer Studies": "This relates to the computer concept, hardware, software, or information technology principle tested.",
-        "CRS": "This relates to the biblical teaching, event, person, or Christian principle tested.",
-        "Yoruba": "This relates to the Yorùbá grammar, tone mark, proverb, idiom, oral literature, or cultural concept tested."
-      };
-      var note = fallbackBySubject[currentSubject] || "Review this question and the related topic to understand the answer.";
-      explanation.textContent = "Explanation: The correct answer is " + correct + ". " + note;
+
+      if (currentSubject === "Mathematics") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". Check the calculation carefully and review the mathematical principle used in this question.";
+      } else if (currentSubject === "English Language") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". The answer is determined by the meaning, usage, or grammatical rule tested in the question.";
+      } else if (currentSubject === "Biology") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This follows the biological principle or concept being tested.";
+      } else if (currentSubject === "Chemistry") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This follows the chemical principle, reaction, property, or concept tested.";
+      } else if (currentSubject === "Physics") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". Apply the relevant physics law, formula, or principle to understand the answer.";
+      } else if (currentSubject === "Government") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This relates to the government, political system, institution, or civic concept tested.";
+      } else if (currentSubject === "Economics") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This follows the economic principle or concept being tested.";
+      } else if (currentSubject === "Agricultural Science") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This relates to the agricultural principle or farming practice tested.";
+      } else if (currentSubject === "Literature in English") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This is based on the literary work, literary device, character, theme, or concept being tested.";
+      } else if (currentSubject === "Geography") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This relates to the geographical feature, process, location, or concept tested.";
+      } else if (currentSubject === "Civic Education") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This relates to the civic principle, right, duty, responsibility, or concept tested.";
+      } else if (currentSubject === "Computer Studies") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This relates to the computer concept, hardware, software, or information technology principle tested.";
+      } else if (currentSubject === "CRS") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This relates to the biblical teaching, event, person, or Christian principle tested.";
+      } else if (currentSubject === "Yoruba") {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". This relates to Yoruba grammar, proverbs, idioms, vocabulary, culture, or comprehension tested.";
+      } else {
+        explanation.textContent =
+          "Explanation: The correct answer is " + correct +
+          ". Review this question and the related topic to understand the answer.";
+      }
     }
 
     var status = document.createElement("p");
-
     if (answers[r] === activeQuestions[r].a) {
       status.textContent = "✓ Correct";
       status.style.fontWeight = "bold";
@@ -3986,103 +3971,79 @@ resultMessage.textContent =
   }
 }
 
-function goHome() {
+function returnToHome() {
   clearInterval(timerInterval);
-  quiz.style.display = "none";
   result.style.display = "none";
+  quiz.style.display = "none";
   home.style.display = "block";
 }
 
-// Back to Subjects button
-quizHomeBtn.addEventListener("click", goHome);
+quizHomeBtn.addEventListener("click", returnToHome);
+restartBtn.addEventListener("click", returnToHome);
 
-// Restart button
-restartBtn.addEventListener("click", goHome);
-
-// Retry button
 retryBtn.addEventListener("click", function () {
-  clearInterval(timerInterval);
   result.style.display = "none";
 
-  var retryBanks = {
-    "Mathematics": mathematics,
-    "English Language": english,
-    "Biology": biology,
-    "Chemistry": chemistry,
-    "Physics": physics,
-    "Government": government,
-    "Economics": economics,
-    "Agricultural Science": agricultural,
-    "Literature in English": literature,
-    "Geography": geography,
-    "Civic Education": civic,
-    "Computer Studies": computer,
-    "CRS": crs,
-    "Yoruba": yoruba
-  };
-
-  var bank = retryBanks[currentSubject];
-  if (bank) {
-    startQuiz(currentSubject, bank);
-  } else {
-    home.style.display = "block";
+  if (currentSubject === "Mathematics") {
+    startQuiz("Mathematics", mathematics);
+  } else if (currentSubject === "English Language") {
+    startQuiz("English Language", english);
+  } else if (currentSubject === "Biology") {
+    startQuiz("Biology", biology);
+  } else if (currentSubject === "Chemistry") {
+    startQuiz("Chemistry", chemistry);
+  } else if (currentSubject === "Physics") {
+    startQuiz("Physics", physics);
+  } else if (currentSubject === "Government") {
+    startQuiz("Government", government);
+  } else if (currentSubject === "Economics") {
+    startQuiz("Economics", economics);
+  } else if (currentSubject === "Agricultural Science") {
+    startQuiz("Agricultural Science", agricultural);
+  } else if (currentSubject === "Literature in English") {
+    startQuiz("Literature in English", literature);
+  } else if (currentSubject === "Geography") {
+    startQuiz("Geography", geography);
+  } else if (currentSubject === "Civic Education") {
+    startQuiz("Civic Education", civic);
+  } else if (currentSubject === "Computer Studies") {
+    startQuiz("Computer Studies", computer);
+  } else if (currentSubject === "CRS") {
+    startQuiz("CRS", crs);
+  } else if (currentSubject === "Yoruba" && typeof yoruba !== "undefined") {
+    startQuiz("Yoruba", yoruba);
   }
 });
 
-// Show Wrong Answers button
 wrongBtn.addEventListener("click", function () {
   var allReviews = reviewBox.children;
 
   if (wrongBtn.textContent.trim() === "Show Wrong Answers") {
     for (var i = 0; i < allReviews.length; i++) {
       allReviews[i].style.display =
-        allReviews[i].classList.contains("review-correct")
-          ? "none"
-          : "block";
+        allReviews[i].classList.contains("review-correct") ? "none" : "block";
     }
-
     wrongBtn.textContent = "Show All Answers";
   } else {
     for (var i = 0; i < allReviews.length; i++) {
       allReviews[i].style.display = "block";
     }
-
     wrongBtn.textContent = "Show Wrong Answers";
   }
 });
-</script>
-
- <script type="module" src="auth.js"></script>
- <script type="module">
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-
-const app = getApps().length
-  ? getApps()[0]
-  : initializeApp({
-      apiKey: "YOUR_API_KEY",
-      authDomain: "utme-waec-aspirants-hub.firebaseapp.com",
-      projectId: "utme-waec-aspirants-hub"
-    });
-
-const auth = getAuth(app);
-
-onAuthStateChanged(auth, user => {
-  if (!user) {
-    window.location.replace("login.html");
-  }
+     // ...end of wrongBtn.addEventListener...
 });
- </script>
-<footer style="text-align:center; padding:20px 10px; margin-top:30px; font-family:Arial,sans-serif; font-size:14px;">
-  <p>&copy; 2026 UTME &amp; WAEC 2027 Aspirants Hub</p>
+  </script>
 
-  <a href="about.html" style="color:#2563eb; text-decoration:none; margin:8px;">About Us</a>
+  <script type="module" src="auth.js"></script>
 
-  <a href="contact.html" style="color:#2563eb; text-decoration:none; margin:8px;">Contact Us</a>
-
-  <a href="privacy.html" style="color:#2563eb; text-decoration:none; margin:8px;">Privacy Policy</a>
-</footer>
-
-
+  <footer>
+    <p>&copy; 2026 UTME &amp; WAEC 2027 Aspirants Hub</p>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
 </body>
 </html>
+
+
