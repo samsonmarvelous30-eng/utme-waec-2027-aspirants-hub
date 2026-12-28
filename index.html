@@ -3600,36 +3600,32 @@ if(subject === "Literature in English"){
   startQuiz("Literature in English", literature);
   return;
 }
-var subjectBankMap = {
-  "mathematics": { label: "Mathematics", bank: subjectBanks.mathematics },
-  "english": { label: "English Language", bank: subjectBanks.english },
-  "english language": { label: "English Language", bank: subjectBanks.english },
-  "biology": { label: "Biology", bank: subjectBanks.biology },
-  "chemistry": { label: "Chemistry", bank: subjectBanks.chemistry },
-  "physics": { label: "Physics", bank: subjectBanks.physics },
-  "government": { label: "Government", bank: subjectBanks.government },
-  "economics": { label: "Economics", bank: subjectBanks.economics },
-  "agricultural science": { label: "Agricultural Science", bank: subjectBanks.agric },
-  "agric": { label: "Agricultural Science", bank: subjectBanks.agric },
-  "literature": { label: "Literature in English", bank: subjectBanks.literature },
-  "literature in english": { label: "Literature in English", bank: subjectBanks.literature },
-  "geography": { label: "Geography", bank: subjectBanks.geography },
-  "civic education": { label: "Civic Education", bank: subjectBanks.civic },
-  "civic": { label: "Civic Education", bank: subjectBanks.civic },
-  "computer studies": { label: "Computer Studies", bank: subjectBanks.computer },
-  "computer": { label: "Computer Studies", bank: subjectBanks.computer },
-  "crs": { label: "CRS", bank: subjectBanks.crs },
-  "yoruba": { label: "Yoruba", bank: subjectBanks.yoruba }
-};
-
-var normalizedSubject = String(subject || "").trim().toLowerCase();
-var matched = subjectBankMap[normalizedSubject];
-
-if (!matched || !Array.isArray(matched.bank) || !matched.bank.length) {
-  console.warn("Missing subject bank for:", subject);
-  home.style.display = "block";
+   if(subject === "Geography"){
+  startQuiz("Geography", geography);
   return;
 }
+
+if(subject === "Civic Education"){
+  startQuiz("Civic Education", civic);
+  return;
+}
+
+if(subject === "Computer Studies"){
+  startQuiz("Computer Studies", computer);
+  return;
+}
+
+if(subject === "CRS"){
+  startQuiz("CRS", crs);
+  return;
+}
+ if(subject === "Yoruba"){
+  startQuiz("Yoruba", yoruba);
+  return;
+ 
+  }
+    alert(subject + " will be added in the next part.");
+  });
 
 startQuiz(matched.label, matched.bank);
 return;
