@@ -758,6 +758,11 @@ h2{
       CRS
       <span>60 Questions</span>
     </button>
+   
+    <button class="subject-btn" data-subject="Yoruba">
+      Yoruba 
+      <span>60 Questions</span>
+    </button>
 
   </div>
 
@@ -842,763 +847,133 @@ Time: 30:00
 
   <script>
 // @ts-nocheck
-
 var mathematics = [
+      {q:"If 3^(2x-1) = 27^(x-1), find x.",o:["-2","0","2","4"],a:2,t:"Indices",e:"27 = 3³, so 2x - 1 = 3(x - 1) => 2x - 1 = 3x - 3 => x = 2."},
+      {q:"Simplify (27/8)^(-2/3).",o:["-9/4","4/9","9/4","-4/9"],a:1,t:"Indices",e:"Cube root of 27/8 is 3/2; square to get 9/4; negative exponent inverts to 4/9."},
+      {q:"Solve for x: 2^(x+2) + 2^x = 20.",o:["1","2","3","4"],a:1,t:"Exponentials",e:"Factor 2^x(4 + 1) = 20 => 5·2^x = 20 => 2^x = 4 => x = 2."},
+      {q:"Simplify (√75 - √27) / √3.",o:["1","2","3","4"],a:1,t:"Surds",e:"(5√3 - 3√3) / √3 = 2√3 / √3 = 2."},
+      {q:"Rationalise 6 / (3 - √3).",o:["3 + √3","3 - √3","2(3 + √3)","6 + 2√3"],a:0,t:"Surds",e:"Multiply by (3 + √3)/(3 + √3): 6(3 + √3)/(9 - 3) = 3 + √3."},
+      {q:"If log₁₀ 2 = a and log₁₀ 3 = b, express log₁₀ 18 in terms of a and b.",o:["a + 2b","2a + b","a + b","3ab"],a:0,t:"Logarithms",e:"18 = 2 × 3², so log₁₀ 18 = log₁₀ 2 + 2log₁₀ 3 = a + 2b."},
+      {q:"Solve for x: log₂(x - 1) + log₂(x + 1) = 3.",o:["2","3","±3","5"],a:1,t:"Logarithms",e:"log₂(x² - 1) = 3 => x² - 1 = 8 => x = 3 (since x - 1 > 0)."},
+      {q:"Evaluate log₃ 81 - log₅(1/25).",o:["2","6","8","10"],a:1,t:"Logarithms",e:"4 - (-2) = 6."},
+      {q:"If 2x - 3y = 7 and x + 2y = 0, find x - y.",o:["1","2","3","5"],a:2,t:"Simultaneous Equations",e:"x = -2y => -7y = 7 => y = -1, x = 2, so x - y = 3."},
+      {q:"Factorise completely: 2x² - 5x - 12.",o:["(2x + 3)(x - 4)","(2x - 3)(x + 4)","(2x + 4)(x - 3)","(x + 3)(2x - 4)"],a:0,t:"Factorisation",e:"2x² - 8x + 3x - 12 = (2x + 3)(x - 4)."},
+      {q:"If one root of x² - kx + 12 = 0 is 3, find the other root.",o:["-4","4","9","15"],a:1,t:"Quadratics",e:"Product of roots = c/a = 12, so 12 / 3 = 4."},
+      {q:"Find the range of values of x for which 3x - 4 > 2x + 5.",o:["x < 9","x > 9","x > 1","x < 1"],a:1,t:"Inequalities",e:"Subtract 2x and add 4 to both sides: x > 9."},
+      {q:"If y varies directly as x² and y = 18 when x = 3, find y when x = 5.",o:["30","45","50","75"],a:2,t:"Variation",e:"k = 18/9 = 2; y = 2(25) = 50."},
+      {q:"A varies jointly as B and inversely as C. If A = 6 when B = 3 and C = 2, find C when A = 8 and B = 6.",o:["1.5","2","3","4"],a:2,t:"Variation",e:"k = 4; 8 = 24/C => C = 3."},
+      {q:"A trader marks up ₦12,000 by 25%, then discounts by 10%. What is the percentage profit?",o:["12.5%","15%","17.5%","20%"],a:0,t:"Commercial Maths",e:"12,000 × 1.25 × 0.9 = ₦13,500; profit = 1,500/12,000 = 12.5%."},
+      {q:"At what simple interest rate does ₦40,000 amount to ₦48,000 in 4 years?",o:["4%","5%","6%","8%"],a:1,t:"Simple Interest",e:"I = 8,000 = 40,000 × R × 4 / 100 => R = 5%."},
+      {q:"Divide ₦36,000 in ratio 2:3:4. Difference between largest and smallest shares?",o:["₦4,000","₦6,000","₦8,000","₦12,000"],a:2,t:"Ratio",e:"One part = ₦4,000; (4 - 2) × 4,000 = ₦8,000."},
+      {q:"6 men finish a job in 10 days. How many extra men are needed to finish in 4 days?",o:["9","10","15","21"],a:0,t:"Proportion",e:"Total work = 60 man-days; 60/4 = 15 men total, so 9 extra."},
+      {q:"Convert 11011₂ to base 10.",o:["25","27","29","31"],a:1,t:"Number Bases",e:"16 + 8 + 0 + 2 + 1 = 27."},
+      {q:"Evaluate 101₂ × 11₂ in base 2.",o:["1101₂","1111₂","10001₂","1110₂"],a:1,t:"Number Bases",e:"5 × 3 = 15 = 1111₂."},
+      {q:"Find T₈ of an AP with T₃ = 11 and T₇ = 23.",o:["26","27","29","31"],a:0,t:"AP",e:"4d = 12 => d = 3, a = 5 => T₈ = 5 + 21 = 26."},
+      {q:"Sn = 2n² + 3n for an AP. Find T₅.",o:["19","21","23","65"],a:1,t:"AP",e:"S₅ - S₄ = 65 - 44 = 21."},
+      {q:"In a GP, T₂ = 6 and T₅ = 162. Find r.",o:["2","3","4","9"],a:1,t:"GP",e:"r³ = 162/6 = 27 => r = 3."},
+      {q:"Sum to infinity of GP 16, 8, 4, 2, ...",o:["24","30","32","64"],a:2,t:"Infinite GP",e:"16 / (1 - 1/2) = 32."},
+      {q:"If f(x) = 2x² - 3x + 1, find f(-2).",o:["3","9","15","17"],a:2,t:"Functions",e:"2(4) - 3(-2) + 1 = 15."},
+      {q:"Where is (3x + 1) / (x² - 4) undefined?",o:["x = 0","x = -1/3","x = ±2","x = 4"],a:2,t:"Functions",e:"Denominator vanishes at x² - 4 = 0 => x = ±2."},
+      {q:"Gradient perpendicular to 3x + 4y = 12?",o:["-3/4","3/4","-4/3","4/3"],a:3,t:"Coordinate Geometry",e:"Slope is -3/4; negative reciprocal is 4/3."},
+      {q:"Distance between (1, 2) and (4, 6).",o:["3","4","5","7"],a:2,t:"Coordinate Geometry",e:"√(3² + 4²) = 5."},
+      {q:"Midpoint of (-2, 5) and (6, -1).",o:["(2, 2)","(4, 4)","(2, 3)","(3, 2)"],a:0,t:"Coordinate Geometry",e:"(( -2+6)/2, (5-1)/2 ) = (2, 2)."},
+      {q:"Line through (2, 3) with slope 4.",o:["y = 4x - 5","y = 4x + 5","y = 4x - 11","y = -4x + 11"],a:0,t:"Coordinate Geometry",e:"y - 3 = 4(x - 2) => y = 4x - 5."},
+      {q:"Isosceles triangle ABC with AB = AC and ∠A = 40°. Find ∠B.",o:["40°","50°","70°","140°"],a:2,t:"Geometry",e:"(180° - 40°)/2 = 70°."},
+      {q:"Regular polygon with interior angle 144°. Number of sides?",o:["8","9","10","12"],a:2,t:"Polygons",e:"Exterior = 36°; 360° / 36° = 10."},
+      {q:"Intersecting chords: AE = 4, EB = 6, CE = 3. Find ED.",o:["5 cm","6 cm","8 cm","12 cm"],a:2,t:"Circle Geometry",e:"4 × 6 = 3 × ED => ED = 8 cm."},
+      {q:"Sector area: r = 14 cm, θ = 90° (π = 22/7).",o:["77 cm²","154 cm²","308 cm²","616 cm²"],a:1,t:"Mensuration",e:"(1/4) × (22/7) × 196 = 154 cm²."},
+      {q:"Closed cylinder TSA: r = 7 cm, h = 10 cm (π = 22/7).",o:["440 cm²","594 cm²","748 cm²","1540 cm²"],a:2,t:"Mensuration",e:"2πr(r + h) = 2 × (22/7) × 7 × 17 = 748 cm²."},
+      {q:"Cone volume: r = 3 cm, slant height 5 cm.",o:["15π cm³","12π cm³","9π cm³","36π cm³"],a:1,t:"Mensuration",e:"h = 4; V = (1/3)π(9)(4) = 12π cm³."},
+      {q:"If sin θ = 5/13 (acute), find tan θ.",o:["5/12","12/13","12/5","13/5"],a:0,t:"Trigonometry",e:"Adjacent = 12, so tan θ = 5/12."},
+      {q:"Simplify cos(90° - θ)/sin θ + tan 45°.",o:["1","2","3","0"],a:1,t:"Trigonometry",e:"1 + 1 = 2."},
+      {q:"Cliff 30 m high, angle of depression 30°. Distance from base?",o:["15√3 m","30√3 m","30/√3 m","60 m"],a:1,t:"Trig Applications",e:"d = 30 / tan 30° = 30√3 m."},
+      {q:"Convert 135° to radians.",o:["π/4","2π/3","3π/4","5π/6"],a:2,t:"Radians",e:"135 × π/180 = 3π/4."},
+      {q:"det([[3, 2], [1, 4]]).",o:["5","10","12","14"],a:1,t:"Matrices",e:"12 - 2 = 10."},
+      {q:"det([[2, 5], [1, 3]]).",o:["1","2","11","-1"],a:0,t:"Matrices",e:"6 - 5 = 1."},
+      {q:"If u = (3, -4) and v = (-1, 2), find |u + v|.",o:["2","2√2","√10","4"],a:1,t:"Vectors",e:"u + v = (2, -2) => √(4 + 4) = 2√2."},
+      {q:"Dot product of (2, 3) and (4, -1).",o:["5","8","11","-5"],a:0,t:"Vectors",e:"8 - 3 = 5."},
+      {q:"Mean of 6 numbers is 12; add 7th for mean 13. Find 7th.",o:["13","14","19","20"],a:2,t:"Statistics",e:"91 - 72 = 19."},
+      {q:"Variance of {2, 4, 6, 8, 10}.",o:["4","6","8","10"],a:2,t:"Statistics",e:"Mean 6; sum of sq dev = 40; 40/5 = 8."},
+      {q:"Two fair coins: P(at least one head).",o:["1/4","1/2","3/4","1"],a:2,t:"Probability",e:"1 - 1/4 = 3/4."},
+      {q:"Bag has 4 red, 5 blue, 3 green. Draw 2 without replacement: P(both red).",o:["1/11","2/11","1/9","4/33"],a:0,t:"Probability",e:"(4/12)(3/11) = 1/11."},
+      {q:"Arrangements of 4 distinct books.",o:["4","12","16","24"],a:3,t:"Permutations",e:"4! = 24."},
+      {q:"Committees of 3 from 6 students.",o:["18","20","120","36"],a:1,t:"Combinations",e:"6C3 = 20."},
+      {q:"d/dx(4x³ - 5x² + 7x - 2).",o:["12x² - 10x + 7","12x² - 5x + 7","4x² - 10x + 7","12x³ - 10x² + 7"],a:0,t:"Calculus",e:"Power rule gives 12x² - 10x + 7."},
+      {q:"Gradient of y = x² - 6x + 5 at x = 4.",o:["-2","2","4","8"],a:1,t:"Calculus",e:"dy/dx = 2x - 6 => 8 - 6 = 2."},
+      {q:"∫(3x² + 4x) dx.",o:["x³ + 2x² + c","6x + 4 + c","x³ + 4x² + c","3x³ + 2x² + c"],a:0,t:"Calculus",e:"Integrate term by term: x³ + 2x² + c."},
+      {q:"∫₀² 2x dx.",o:["2","4","6","8"],a:1,t:"Calculus",e:"[x²]₀² = 4."},
+      {q:"A = {1,2,3,4,5}, B = {3,4,5,6,7}. n(A ∪ B)?",o:["5","7","8","10"],a:1,t:"Sets",e:"A ∪ B has 7 elements."},
+      {q:"Class of 40: 25 Physics, 20 Chemistry, 8 neither. Both?",o:["5","12","13","17"],a:2,t:"Sets",e:"25 + 20 - (40 - 8) = 13."},
+      {q:"Remainder when 2x³ - 3x² + x - 5 is divided by (x - 2).",o:["-7","1","3","7"],a:1,t:"Polynomials",e:"P(2) = 16 - 12 + 2 - 5 = 1."},
+      {q:"Modulus of 3 - 4i.",o:["1","5","7","25"],a:1,t:"Complex Numbers",e:"√(9 + 16) = 5."},
+      {q:"90 km at 60 km/h and back at 45 km/h. Average speed?",o:["52.5 km/h","51.4 km/h","50 km/h","48 km/h"],a:1,t:"Rates",e:"Harmonic mean = 2(60)(45)/(60+45) ≈ 51.4 km/h."},
+      {q:"Die roll: P(4 | even).",o:["1/6","1/3","1/2","2/3"],a:1,t:"Probability",e:"Even set {2,4,6} has size 3, so 1/3."}
+    ];
+
+    var english = [
+      {q:"Nearest in meaning: The chairman's speech was laconic.",o:["Very emotional","Extremely brief","Highly confusing","Deliberately insulting"],a:1,t:"Lexis",e:"Laconic means concise and sparing with words."},
+      {q:"Nearest in meaning: An equivocal answer.",o:["A clear answer","An ambiguous answer","A loud answer","A sworn answer"],a:1,t:"Lexis",e:"Equivocal means open to more than one interpretation."},
+      {q:"Nearest in meaning: Incontrovertible evidence.",o:["Unclear","Impossible to dispute","Debatable","Weak"],a:1,t:"Lexis",e:"Incontrovertible means indisputable."},
+      {q:"Nearest in meaning: A plausible explanation.",o:["Believable","Uncertain","Ridiculous","Technical"],a:0,t:"Lexis",e:"Plausible means reasonable and credible."},
+      {q:"Nearest in meaning: Magnanimous gesture.",o:["Vindictive","Generous and forgiving","Indifferent","Arrogant"],a:1,t:"Lexis",e:"Magnanimous denotes nobility and forgiveness."},
+      {q:"Nearest in meaning: Perfunctory remarks.",o:["Carefully drafted","Routine with little effort","Controversial","Persuasive"],a:1,t:"Lexis",e:"Perfunctory means done superficially as a mere duty."},
+      {q:"Nearest in meaning: Onerous levy.",o:["Beneficial","Burdensome","Temporary","Voluntary"],a:1,t:"Lexis",e:"Onerous means imposing heavy obligations."},
+      {q:"Nearest in meaning: Fallacious reasoning.",o:["Sound","Based on faulty logic","Concise","Official"],a:1,t:"Lexis",e:"Fallacious means deceptive or logically flawed."},
+      {q:"Nearest in meaning: Circumspect comment.",o:["Careless","Cautious","Aggressive","Confident"],a:1,t:"Lexis",e:"Circumspect means wary and prudent."},
+      {q:"Nearest in meaning: Penchant for reading.",o:["Dislike","Strong liking","Fear","Habit"],a:1,t:"Lexis",e:"Penchant means a natural inclination or fondness."},
+      {q:"Opposite in meaning: Conclusive findings.",o:["Decisive","Final","Inconclusive","Verified"],a:2,t:"Antonyms",e:"Inconclusive is the direct opposite of conclusive."},
+      {q:"Opposite in meaning: Precarious state.",o:["Critical","Stable","Fragile","Uncertain"],a:1,t:"Antonyms",e:"Stable contrasts with precarious (insecure)."},
+      {q:"Opposite in meaning: Explicit directive.",o:["Clear","Detailed","Implicit","Exact"],a:2,t:"Antonyms",e:"Implicit means implied rather than explicitly stated."},
+      {q:"Opposite in meaning: Candid reply.",o:["Frank","Sincere","Evasive","Direct"],a:2,t:"Antonyms",e:"Evasive avoids directness, opposite to candid."},
+      {q:"Opposite in meaning: Reluctant witness.",o:["Hesitant","Unwilling","Eager","Doubtful"],a:2,t:"Antonyms",e:"Eager is the opposite of reluctant."},
+      {q:"Opposite in meaning: Beneficial policy.",o:["Advantageous","Harmful","Useful","Helpful"],a:1,t:"Antonyms",e:"Harmful is opposite to beneficial."},
+      {q:"Opposite in meaning: Coherent argument.",o:["Logical","Clear","Incoherent","Convincing"],a:2,t:"Antonyms",e:"Incoherent lacks logical connection."},
+      {q:"Opposite in meaning: Commendable act.",o:["Admirable","Blameworthy","Excellent","Responsible"],a:1,t:"Antonyms",e:"Blameworthy contrasts with commendable."},
+      {q:"Opposite in meaning: Credible source.",o:["Believable","Trustworthy","Unreliable","Convincing"],a:2,t:"Antonyms",e:"Unreliable is opposite to credible."},
+      {q:"Opposite in meaning: Mandatory rule.",o:["Compulsory","Optional","Required","Binding"],a:1,t:"Antonyms",e:"Optional contrasts with mandatory."},
+      {q:"Neither the principal nor the teachers ___ informed.",o:["was","were","has been","is"],a:1,t:"Concord",e:"Verb agrees with nearer plural subject 'teachers' -> were."},
+      {q:"Hardly had the bell rung ___ students left.",o:["than","when","that","while"],a:1,t:"Correlatives",e:"Hardly ... when is the standard pairing."},
+      {q:"No sooner had he arrived ___ rain started.",o:["when","than","then","which"],a:1,t:"Correlatives",e:"No sooner ... than is required."},
+      {q:"If he had studied, he ___ passed.",o:["will have","would have","would","had"],a:1,t:"Conditionals",e:"Third conditional uses would have + past participle."},
+      {q:"Had I known, I ___ come.",o:["will have","would have","would","shall"],a:1,t:"Conditionals",e:"Inverted third conditional takes would have."},
+      {q:"Were she to apply, she ___ win.",o:["would","will","has","had"],a:0,t:"Conditionals",e:"Hypothetical present/future uses would."},
+      {q:"The board urged that the draft ___ revised.",o:["is","was","be","being"],a:2,t:"Subjunctive",e:"Mandative subjunctive uses base form 'be'."},
+      {q:"It is high time we ___.",o:["leave","left","have left","will leave"],a:1,t:"Subjunctive",e:"'It is high time' takes past simple for urgency."},
+      {q:"By noon, they ___ finished.",o:["escape","have escaped","had escaped","were escaping"],a:2,t:"Tense",e:"Past perfect marks an action completed before a past reference."},
+      {q:"I would rather ___ today.",o:["stays","stayed","stay","staying"],a:2,t:"Verb Patterns",e:"Would rather + bare infinitive."},
+      {q:"The dean, as well as tutors, ___ present.",o:["are","were","is","have"],a:2,t:"Concord",e:"Parenthetical phrase does not pluralize 'dean'."},
+      {q:"A number of candidates ___ arrived.",o:["has","have","is","was"],a:1,t:"Concord",e:"A number of + plural noun takes plural verb."},
+      {q:"The number of applicants ___ risen.",o:["have","are","has","were"],a:2,t:"Concord",e:"The number of + plural noun takes singular verb."},
+      {q:"Each of the boys ___ a pen.",o:["are","were","have","has"],a:3,t:"Concord",e:"Each takes a singular verb."},
+      {q:"The news ___ disturbing.",o:["were","are","have been","was"],a:3,t:"Concord",e:"News is uncountable and singular."},
+      {q:"He succeeded ___ convincing them.",o:["in","at","on","with"],a:0,t:"Prepositions",e:"Collocation is 'succeed in'."},
+      {q:"Opposed ___ the bill.",o:["with","for","to","against"],a:2,t:"Prepositions",e:"Collocation is 'opposed to'."},
+      {q:"Confidence ___ her skill.",o:["on","at","in","for"],a:2,t:"Prepositions",e:"Collocation is 'confidence in'."},
+      {q:"Charged ___ theft.",o:["for","of","with","by"],a:2,t:"Prepositions",e:"Collocation is 'charged with'."},
+      {q:"Warned ___ cheating.",o:["against","for","with","about"],a:0,t:"Prepositions",e:"Collocation is 'warn against'."},
+      {q:"'Throw in the towel' means:",o:["Start","Admit defeat","Confuse","Celebrate"],a:1,t:"Idioms",e:"To concede defeat."},
+      {q:"'Cut corners' means:",o:["Take a shortcut road","Skip quality/steps","Turn sharp","Avoid work"],a:1,t:"Idioms",e:"Cutting corners sacrifices thoroughness."},
+      {q:"'Red herring' means:",o:["Key proof","Misleading distraction","Charge","Fact"],a:1,t:"Idioms",e:"Diverts attention from the main issue."},
+      {q:"'Read between the lines' means:",o:["Read fast","Infer hidden meaning","Skip words","Read aloud"],a:1,t:"Idioms",e:"Look for implicit meaning."},
+      {q:"'At loggerheads' means:",o:["Cooperating","In serious dispute","Close friends","Competing"],a:1,t:"Idioms",e:"In strong disagreement."},
+      {q:"The data ___ the claim.",o:["contradicts","contradict","contradicting","have contradicted"],a:0,t:"Concord",e:"Singular noun 'data' (mass/uncountable usage) or agreement with context -> contradicts."},
+      {q:"He denied ___ the form.",o:["to sign","signing","sign","signed"],a:1,t:"Gerunds",e:"Deny takes a gerund (-ing)."},
+      {q:"Objected to their ___ late.",o:["arrive","arrived","arriving","to arrive"],a:2,t:"Gerunds",e:"Prepositional 'to' takes gerund."},
+      {q:"One of those writers who ___ daily.",o:["writes","write","writing","has written"],a:1,t:"Relative Clauses",e:"'Who' refers to plural 'writers' -> write."},
+      {q:"I would have helped if you ___ asked.",o:["ask","asked","had asked","have asked"],a:2,t:"Conditionals",e:"Third conditional if-clause takes past perfect."},
+      {q:"Correct spelling:",o:["Conscientious","Consciencious","Conscientous","Consciencous"],a:0,t:"Spelling",e:"Conscientious is the standard spelling."},
+      {q:"Correct spelling:",o:["Questionnaire","Questionaire","Questionnair","Questionairee"],a:0,t:"Spelling",e:"Questionnaire has double n and e."},
+      {q:"Correct spelling:",o:["Maintenance","Maintainance","Maintenence","Maintanance"],a:0,t:"Spelling",e:"Maintenance is the standard spelling."},
+      {q:"Correct spelling:",o:["Entrepreneur","Entreprenuer","Enterpreneur","Entreproneur"],a:0,t:"Spelling",e:"Entrepreneur ends in -eur."},
+      {q:"Same vowel sound as 'food':",o:["Good","Blood","Mood","Flood"],a:2,t:"Phonetics",e:"Mood shares /uː/ with food."},
+      {q:"Same vowel sound as 'seat':",o:["Set","Beat","Bait","Sit"],a:1,t:"Phonetics",e:"Beat shares /iː/ with seat."},
+      {q:"Different stress pattern:",o:["PHOtograph","CINema","DElicate","phoTOGraphy"],a:3,t:"Stress",e:"phoTOGraphy stresses the second syllable."},
+      {q:"Stress on second syllable:",o:["PREsent","TAble","beGIN","MOnkey"],a:2,t:"Stress",e:"be-GIN stresses the second syllable."},
+      {q:"'Not without merit' means:",o:["Useless","Had some justification","No decision","Wrong"],a:1,t:"Interpretation",e:"Double negative affirms some value."},
+      {q:"'Left much to be desired' means:",o:["Excellent","Unsatisfactory","Refused","Long"],a:1,t:"Interpretation",e:"Below expected standard."}
+    ];
 
-{
-q:"Simplify: 3² × 3³.",
-o:["3⁵","3⁶","6⁵","9⁵"],
-a:0
-},
 
-{
-q:"Simplify: (2³)².",
-o:["2⁵","2⁶","4⁶","2⁹"],
-a:1
-},
-
-{
-q:"Evaluate: √49 + √81.",
-o:["14","16","18","20"],
-a:2
-},
-
-{
-q:"Simplify: √50.",
-o:["5√2","2√5","10√2","25√2"],
-a:0
-},
-
-{
-q:"Factorise: x² - 9.",
-o:["(x-9)(x+1)","(x-3)(x+3)","(x-1)(x+9)","(x+3)²"],
-a:1
-},
-
-{
-q:"Factorise: x² + 5x + 6.",
-o:["(x+1)(x+6)","(x+2)(x+3)","(x-2)(x-3)","(x+5)(x+1)"],
-a:1
-},
-
-{
-q:"Solve: x + 7 = 15.",
-o:["6","7","8","9"],
-a:2
-},
-
-{
-q:"Solve: 3x - 5 = 16.",
-o:["5","6","7","8"],
-a:2
-},
-
-{
-q:"Solve: x² - 5x + 6 = 0.",
-o:["1 and 6","2 and 3","-2 and -3","3 and 5"],
-a:1
-},
-
-{
-q:"If 2x + 4 = 18, find x.",
-o:["5","6","7","8"],
-a:2
-},
-
-{
-q:"Evaluate log₁₀ 1000.",
-o:["2","3","4","10"],
-a:1
-},
-
-{
-q:"If 2ˣ = 32, find x.",
-o:["4","5","6","8"],
-a:1
-},
-
-{
-q:"Simplify: 5⁰.",
-o:["0","1","5","10"],
-a:1
-},
-
-{
-q:"Evaluate: 4⁻¹.",
-o:["4","-4","1/4","-1/4"],
-a:2
-},
-
-{
-q:"A number increased by 20% is 72. Find the original number.",
-o:["50","55","60","65"],
-a:2
-},
-
-{
-q:"Find 15% of 240.",
-o:["24","30","36","40"],
-a:2
-},
-
-{
-q:"A shirt costs ₦8,000. If it is discounted by 10%, what is the new price?",
-o:["₦7,000","₦7,200","₦7,500","₦7,800"],
-a:1
-},
-
-{
-q:"Find the simple interest on ₦20,000 at 5% per annum for 2 years.",
-o:["₦1,000","₦1,500","₦2,000","₦2,500"],
-a:2
-},
-
-{
-q:"Find the perimeter of a rectangle of length 12 cm and width 5 cm.",
-o:["17 cm","24 cm","34 cm","60 cm"],
-a:2
-},
-
-{
-q:"Find the area of a rectangle measuring 15 cm by 8 cm.",
-o:["23 cm²","46 cm²","100 cm²","120 cm²"],
-a:3
-},
-
-{
-q:"Find the area of a triangle with base 12 cm and height 7 cm.",
-o:["42 cm²","48 cm²","84 cm²","96 cm²"],
-a:0
-},
-
-{
-q:"The angles of a triangle are 50°, 60° and x°. Find x.",
-o:["60°","70°","80°","90°"],
-a:1
-},
-
-{
-q:"A straight angle is equal to:",
-o:["90°","180°","270°","360°"],
-a:1
-},
-
-{
-q:"Find the circumference of a circle of radius 7 cm. Use π = 22/7.",
-o:["22 cm","44 cm","49 cm","154 cm"],
-a:1
-},
-
-{
-q:"Find the area of a circle of radius 7 cm. Use π = 22/7.",
-o:["44 cm²","77 cm²","154 cm²","308 cm²"],
-a:2
-},
-
-{
-q:"Find the mean of 4, 6, 8, 10 and 12.",
-o:["6","7","8","9"],
-a:2
-},
-
-{
-q:"Find the median of 3, 7, 9, 12 and 15.",
-o:["7","9","12","15"],
-a:1
-},
-
-{
-q:"Find the mode of 2, 3, 3, 4, 5, 3, 6.",
-o:["2","3","4","6"],
-a:1
-},
-
-{
-q:"A fair die is thrown once. What is the probability of getting a 6?",
-o:["1/2","1/3","1/6","1/12"],
-a:2
-},
-
-{
-q:"A bag contains 3 red balls and 2 blue balls. What is the probability of picking a blue ball?",
-o:["2/3","2/5","3/5","1/5"],
-a:1
-},
-
-{
-q:"Find the next term: 2, 5, 8, 11, ...",
-o:["12","13","14","15"],
-a:2
-},
-
-{
-q:"Find the 10th term of the sequence 3, 6, 9, 12, ...",
-o:["27","30","33","36"],
-a:1
-},
-
-{
-q:"Find the common difference of 7, 12, 17, 22.",
-o:["3","4","5","6"],
-a:2
-},
-
-{
-q:"If y = 2x + 3, find y when x = 5.",
-o:["10","11","12","13"],
-a:3
-},
-
-{
-q:"Solve simultaneously: x + y = 10 and x - y = 2.",
-o:["x=4,y=6","x=5,y=5","x=6,y=4","x=8,y=2"],
-a:2
-},
-
-{
-q:"Simplify: 2x + 3x - x.",
-o:["3x","4x","5x","6x"],
-a:1
-},
-
-{
-q:"Expand: 3(x + 4).",
-o:["3x+4","3x+7","3x+12","x+12"],
-a:2
-},
-
-{
-q:"Expand: (x + 2)(x + 3).",
-o:["x²+5x+6","x²+6x+5","x²+2x+3","x²+5"],
-a:0
-},
-
-{
-q:"If x/4 = 6, find x.",
-o:["10","20","24","30"],
-a:2
-},
-
-{
-q:"Convert 0.75 to a fraction.",
-o:["1/2","2/3","3/4","4/5"],
-a:2
-},
-
-{
-q:"Convert 3/5 to a decimal.",
-o:["0.3","0.5","0.6","0.75"],
-a:2
-},
-
-{
-q:"Convert 0.125 to a percentage.",
-o:["1.25%","12.5%","25%","125%"],
-a:1
-},
-
-{
-q:"Simplify the ratio 12:18.",
-o:["2:3","3:4","4:5","6:9"],
-a:0
-},
-
-{
-q:"Divide ₦600 in the ratio 2:3. What is the larger share?",
-o:["₦200","₦240","₦300","₦360"],
-a:3
-},
-
-{
-q:"If 5 pens cost ₦500, how much will 8 pens cost at the same rate?",
-o:["₦700","₦800","₦900","₦1,000"],
-a:1
-},
-
-{
-q:"Solve: 5x = 45.",
-o:["7","8","9","10"],
-a:2
-},
-
-{
-q:"Solve: 2(x + 3) = 14.",
-o:["3","4","5","6"],
-a:1
-},
-
-{
-q:"Solve: x/3 + 2 = 7.",
-o:["12","15","18","21"],
-a:1
-},
-
-{
-q:"If a = 3 and b = 4, find a² + b².",
-o:["7","12","25","49"],
-a:2
-},
-
-{
-q:"Find the square root of 144.",
-o:["10","11","12","14"],
-a:2
-},
-
-{
-q:"Find the cube root of 125.",
-o:["4","5","6","25"],
-a:1
-},
-
-{
-q:"Simplify: √18.",
-o:["3√2","2√3","6√2","9√2"],
-a:0
-},
-
-{
-q:"If sin θ = 1/2 and θ is acute, find θ.",
-o:["30°","45°","60°","90°"],
-a:0
-},
-
-{
-q:"What is cos 60°?",
-o:["0","1/2","√2/2","1"],
-a:1
-},
-
-{
-q:"What is tan 45°?",
-o:["0","1/2","1","√3"],
-a:2
-},
-
-{
-q:"The gradient of a horizontal line is:",
-o:["-1","0","1","Undefined"],
-a:1
-},
-
-{
-q:"Find the gradient of the line joining (1,2) and (3,6).",
-o:["1","2","3","4"],
-a:1
-},
-
-{
-q:"What is the determinant of the matrix [[2,1],[3,4]]?",
-o:["3","5","8","11"],
-a:0
-},
-
-{
-q:"If 2x + 3 = 11, find x.",
-o:["3","4","5","6"],
-a:1
-},
-
-{
-q:"Solve: x² = 81.",
-o:["x=9 only","x=-9 only","x=±9","x=81"],
-a:2
-},
-
-{
-q:"A right-angled triangle has sides 6 cm and 8 cm as its shorter sides. Find the hypotenuse.",
-o:["9 cm","10 cm","12 cm","14 cm"],
-a:1
-}
-
-];
-  var english = [
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The chairman's speech was **laconic**.",
-o:["Very emotional","Extremely brief","Highly confusing","Deliberately insulting"],
-a:1
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The witness gave an **equivocal** answer.",
-o:["A clear answer","A doubtful or ambiguous answer","A very loud answer","A truthful answer"],
-a:1
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The minister's statement was **incontrovertible**.",
-o:["Difficult to understand","Impossible to dispute","Open to criticism","Politically motivated"],
-a:1
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The student's explanation was **plausible**.",
-o:["Believable","Uncertain","Ridiculous","Complicated"],
-a:0
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The manager was **magnanimous** after the disagreement.",
-o:["Vindictive","Generous and forgiving","Indifferent","Arrogant"],
-a:1
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The politician's remarks were **perfunctory**.",
-o:["Carefully prepared","Done without enthusiasm or interest","Extremely controversial","Very persuasive"],
-a:1
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The new policy is **onerous**.",
-o:["Beneficial","Burdening or difficult","Temporary","Unnecessary"],
-a:1
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: His argument was **fallacious**.",
-o:["Logical","Based on faulty reasoning","Very convincing","Historically accurate"],
-a:1
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The teacher was **circumspect** in her comments.",
-o:["Careless","Cautious","Aggressive","Confident"],
-a:1
-},
-
-{
-q:"Choose the option nearest in meaning to the word in bold: The man's **penchant** for gambling worried his family.",
-o:["Strong dislike","Strong tendency or liking","Fear","Occasional habit"],
-a:1
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: The evidence was **conclusive**.",
-o:["Convincing","Decisive","Inconclusive","Relevant"],
-a:2
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: The old man's condition is **precarious**.",
-o:["Dangerous","Stable","Uncertain","Serious"],
-a:1
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: The instructions were **explicit**.",
-o:["Clear","Detailed","Implicit","Accurate"],
-a:2
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: His response was **candid**.",
-o:["Frank","Sincere","Evasive","Honest"],
-a:2
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: The witness was **reluctant** to testify.",
-o:["Unwilling","Hesitant","Eager","Afraid"],
-a:2
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: The policy is **beneficial** to students.",
-o:["Advantageous","Harmful","Useful","Helpful"],
-a:1
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: His explanation was **coherent**.",
-o:["Logical","Clear","Incoherent","Convincing"],
-a:2
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: The man's behaviour was **commendable**.",
-o:["Admirable","Blameworthy","Excellent","Responsible"],
-a:1
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: The witness was **credible**.",
-o:["Believable","Trustworthy","Unreliable","Convincing"],
-a:2
-},
-
-{
-q:"Choose the option opposite in meaning to the word in bold: The instructions were **mandatory**.",
-o:["Compulsory","Optional","Necessary","Binding"],
-a:1
-},
-
-{
-q:"Neither the principal nor the teachers ___ aware of the proposed changes.",
-o:["was","were","has been","is"],
-a:1
-},
-
-{
-q:"Hardly had the examination begun ___ the electricity supply was interrupted.",
-o:["than","when","that","while"],
-a:1
-},
-
-{
-q:"No sooner had the students entered the hall ___ the invigilator arrived.",
-o:["when","than","that","while"],
-a:1
-},
-
-{
-q:"If the driver had obeyed the traffic light, the accident ___.",
-o:["will not occur","would not occur","would not have occurred","did not occur"],
-a:2
-},
-
-{
-q:"Had I known about the meeting, I ___ attended it.",
-o:["will have","would have","would","shall"],
-a:1
-},
-
-{
-q:"Were she to apply for the scholarship, she ___ stand a good chance.",
-o:["would","will","has","had"],
-a:0
-},
-
-{
-q:"The committee recommended that the proposal ___ reconsidered.",
-o:["is","was","be","being"],
-a:2
-},
-
-{
-q:"It is high time the government ___ decisive action.",
-o:["takes","took","has taken","will take"],
-a:1
-},
-
-{
-q:"By the time the police arrived, the thieves ___.",
-o:["escape","have escaped","had escaped","were escaping"],
-a:2
-},
-
-{
-q:"She would rather ___ at home than attend the ceremony.",
-o:["stays","stayed","stay","staying"],
-a:2
-},
-
-{
-q:"The principal, as well as the vice-principals, ___ attending the ceremony.",
-o:["are","were","is","have"],
-a:2
-},
-
-{
-q:"A number of students ___ absent yesterday.",
-o:["was","were","has been","is"],
-a:1
-},
-
-{
-q:"The number of students absent yesterday ___ surprisingly high.",
-o:["were","are","was","have"],
-a:2
-},
-
-{
-q:"Each of the candidates ___ required to bring a calculator.",
-o:["are","were","have","is"],
-a:3
-},
-
-{
-q:"The news about the accident ___ disturbing.",
-o:["were","are","have been","was"],
-a:3
-},
-
-{
-q:"He succeeded ___ persuading the committee to reconsider its decision.",
-o:["in","at","on","with"],
-a:0
-},
-
-{
-q:"The chairman is opposed ___ the proposed amendment.",
-o:["with","for","to","against"],
-a:2
-},
-
-{
-q:"She has great confidence ___ her ability to succeed.",
-o:["on","at","in","for"],
-a:2
-},
-
-{
-q:"The suspect was charged ___ stealing the vehicle.",
-o:["for","of","with","by"],
-a:2
-},
-
-{
-q:"The students were warned ___ making noise during the examination.",
-o:["against","for","with","about"],
-a:0
-},
-
-{
-q:"The expression 'to throw in the towel' means to:",
-o:["Begin a difficult task","Admit defeat","Cause confusion","Celebrate victory"],
-a:1
-},
-
-{
-q:"If someone 'cuts corners', the person:",
-o:["Takes a shorter route","Does something cheaply or carelessly","Avoids travelling","Changes direction"],
-a:1
-},
-
-{
-q:"If a statement is described as 'a red herring', it is:",
-o:["A useful clue","A misleading distraction","A serious accusation","An established fact"],
-a:1
-},
-
-{
-q:"To 'read between the lines' means to:",
-o:["Read very quickly","Look for hidden meaning","Skip difficult words","Read aloud"],
-a:1
-},
-
-{
-q:"If two people are 'at loggerheads', they are:",
-o:["Working together","In serious disagreement","Very close friends","Competing peacefully"],
-a:1
-},
-
-{
-q:"Choose the option that best completes the sentence: The new evidence ___ the earlier account.",
-o:["contradicts","contradict","contradicting","have contradicted"],
-a:0
-},
-
-{
-q:"Choose the option that best completes the sentence: The accused denied ___ the documents.",
-o:["to forge","forging","forge","forged"],
-a:1
-},
-
-{
-q:"Choose the option that best completes the sentence: The lecturer objected to the students ___ late.",
-o:["arrive","arrived","arriving","to arrive"],
-a:2
-},
-
-{
-q:"Choose the option that best completes the sentence: He is one of those students who always ___ their assignments.",
-o:["submits","submit","submitting","has submitted"],
-a:1
-},
-
-{
-q:"Choose the option that best completes the sentence: I would have helped you if you ___ me earlier.",
-o:["tell","told","had told","have told"],
-a:2
-},
-
-{
-q:"Choose the correctly spelt word.",
-o:["Conscientious","Consciencious","Conscientous","Consciencious"],
-a:0
-},
-
-{
-q:"Choose the correctly spelt word.",
-o:["Questionnaire","Questionaire","Questionnair","Questionairee"],
-a:0
-},
-
-{
-q:"Choose the correctly spelt word.",
-o:["Maintenance","Maintainance","Maintenence","Maintanance"],
-a:0
-},
-
-{
-q:"Choose the correctly spelt word.",
-o:["Entrepreneur","Entreprenuer","Enterpreneur","Entreproneur"],
-a:0
-},
-
-{
-q:"Choose the word that has the same vowel sound as the vowel sound in 'food'.",
-o:["Good","Blood","Mood","Flood"],
-a:2
-},
-
-{
-q:"Choose the word that has the same vowel sound as the vowel sound in 'seat'.",
-o:["Set","Beat","Bait","Sit"],
-a:1
-},
-
-{
-q:"Which word has a different stress pattern from the others?",
-o:["PHOtograph","CINema","DElicate","phoTOGraphy"],
-a:3
-},
-
-{
-q:"Which word is stressed on the second syllable?",
-o:["PREsent","TAble","beGIN","MOnkey"],
-a:2
-},
-
-{
-q:"Choose the option that best explains: 'The manager's decision was not without merit.'",
-o:["The decision was completely useless","The decision had some justification","The manager made no decision","The decision was obviously wrong"],
-a:1
-},
-
-{
-q:"Choose the option that best explains: 'The witness's account left much to be desired.'",
-o:["The account was excellent","The account was incomplete or unsatisfactory","The witness refused to speak","The account was extremely long"],
-a:1
-},
-
-{
-q:"Choose the option that best explains: 'The chairman's remarks were beside the point.'",
-o:["They were highly relevant","They were irrelevant to the issue","They were extremely brief","They were made privately"],
-a:1
-},
-
-{
-q:"Choose the option that best explains: 'The candidate passed the examination with flying colours.'",
-o:["The candidate barely passed","The candidate passed with excellent results","The candidate cheated","The candidate arrived late"],
-a:1
-},
-
-{
-q:"Choose the option that best completes the sentence: Much as I ___ to help, I cannot do so at present.",
-o:["would like","will like","am liking","have liked"],
-a:0
-},
-
-{
-q:"Choose the option that best completes the sentence: Scarcely had he finished speaking ___ the audience began to applaud.",
-o:["than","when","while","that"],
-a:1
-}
-
-];
   var biology = [
 
 {
