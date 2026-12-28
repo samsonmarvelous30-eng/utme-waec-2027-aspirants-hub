@@ -530,10 +530,6 @@
       {q:"'Left much to be desired' means:",o:["Excellent","Unsatisfactory","Refused","Long"],a:1,t:"Interpretation",e:"Below expected standard."}
     ];
 
-    var subjectBanks = {
-      "Mathematics": mathematics,
-      "English Language": english
-    };
    var biology = [
   {q:"Which organelle modifies, sorts, and packages proteins for secretion?",o:["Ribosome","Golgi apparatus","Lysosome","Nucleolus"],a:1,t:"Cell Biology",e:"The Golgi apparatus processes and packages proteins and lipids into vesicles for secretion or delivery to other organelles."},
   {q:"Which structure is found in eukaryotic cells but absent in prokaryotic cells?",o:["Cell membrane","Ribosome","Membrane-bound nucleus","Cytoplasm"],a:2,t:"Cell Structure",e:"Prokaryotes lack a membrane-bound nucleus; their DNA lies free in the nucleoid region."},
@@ -658,12 +654,8 @@ var chemistry = [
   {q:"Which law states that gases react in volumes that bear a simple whole-number ratio?",o:["Boyle's law","Gay-Lussac's law of combining volumes","Charles' law","Hess' law"],a:1,t:"Gas Laws",e:"Gay-Lussac's law applies to gaseous reactants and products at constant temperature and pressure."},
   {q:"Which subatomic particle determines the chemical identity of an element?",o:["Neutron","Proton","Electron","Positron"],a:1,t:"Atomic Structure",e:"The proton count (atomic number) uniquely defines which element an atom belongs to."}
 ];
-var subjectBanks = {
-  "Mathematics": mathematics,
-  "English Language": english,
-  "Biology": biology,
-  "Chemistry": chemistry
-};
+
+
 var physics = [
   {q:"Which set contains only fundamental SI quantities?",o:["Velocity, mass, time","Length, mass, time","Force, current, temperature","Speed, area, volume"],a:1,t:"Units & Measurement",e:"Length (m), mass (kg), and time (s) are base SI quantities; velocity, force, area, and volume are derived."},
   {q:"Which instrument is most appropriate for measuring the external diameter of a thin wire?",o:["Metre rule","Vernier calliper","Micrometre screw gauge","Measuring tape"],a:2,t:"Measurement",e:"A micrometre screw gauge has a finer precision (typically 0.01 mm) than a vernier calliper or metre rule."},
@@ -788,14 +780,7 @@ var government = [
   {q:"Legitimacy in government is strongest when authority rests on:",o:["Fear alone","Consent, constitutional procedures, and perceived fairness","Foreign occupation","Secret decrees"],a:1,t:"Political Theory",e:"Voluntary compliance is far more durable than coercion."},
   {q:"The Commonwealth of Nations is primarily:",o:["A military alliance with joint nuclear command","A voluntary association of mostly former British territories cooperating on trade, education, and governance","A single federal country","A judicial court"],a:1,t:"International Relations",e:"Member states retain sovereignty while participating in summits and programmes."}
 ];
-var subjectBanks = {
-  "Mathematics": mathematics,
-  "English Language": english,
-  "Biology": biology,
-  "Chemistry": chemistry,
-  "Physics": physics,
-  "Government": government
-};
+
 var economics = [
   {q:"The fundamental economic problem arises because:",o:["Money is scarce","Human wants are unlimited while resources are scarce","Markets always fail","Governments set prices"],a:1,t:"Basic Concepts",e:"Scarcity forces individuals, firms, and governments to make choices and incur opportunity costs."},
   {q:"Opportunity cost is best defined as:",o:["Total money spent on a good","The value of the next best alternative forgone","Fixed cost plus variable cost","Market price minus tax"],a:1,t:"Basic Concepts",e:"Because resources are limited, choosing one option means giving up the next best alternative."},
@@ -920,16 +905,7 @@ var agric = [
   {q:"Which rock type is formed by cooling and solidification of molten magma?",o:["Sedimentary","Igneous","Metamorphic","Organic"],a:1,t:"Geology & Soil",e:"Igneous rocks (like granite and basalt) weather over time to form soil parent material."},
   {q:"Cation Exchange Capacity (CEC) of soil measures its ability to:",o:["Drain air only","Hold and exchange positively charged nutrient ions (e.g., K⁺, Ca²⁺, Mg²⁺)","Reflect sunlight","Repel water"],a:1,t:"Soil Chemistry",e:"Clay and humus have high CEC, preventing vital nutrients from leaching away."}
 ];
-var subjectBanks = {
-  "Mathematics": mathematics,
-  "English Language": english,
-  "Biology": biology,
-  "Chemistry": chemistry,
-  "Physics": physics,
-  "Government": government,
-  "Economics": economics,
-  "Agricultural Science": agric
-};
+
 var literature = [
   {q:"A dramatic monologue differs from a soliloquy primarily because a dramatic monologue:",o:["Is always written in rhyming couplets","Addresses a silent listener within the scene","Has no plot","Appears only in comedy"],a:1,t:"Drama Terms",e:"A soliloquy is a character speaking alone to reveal inner thoughts; a dramatic monologue implies an audience/listener present in the situation."},
   {q:"Which literary device gives human emotions or actions to non-human things?",o:["Hyperbole","Personification","Oxymoron","Litotes"],a:1,t:"Figures of Speech",e:"Personification attributes human traits to inanimate objects, ideas, or animals."},
@@ -1047,18 +1023,7 @@ var geography = [
   {q:"Alluvial plains are generally fertile because they:",o:["Contain no minerals","Receive periodic deposits of fine silt during floods","Are permanently frozen","Lack water"],a:1,t:"Soils",e:"River floodplains renew nutrients naturally (e.g., Nile, Ganges, Niger deltas)."},
   {q:"In Nigeria, the Harmattan is a:",o:["Wet southwest ocean breeze","Dry, dusty northeast trade wind from the Sahara","Tidal bore","Mountain glacier"],a:1,t:"Regional Geography",e:"Blowing mainly from December to February, it lowers humidity and reduces visibility."},
   {q:"Lake Chad's shrinkage over recent decades reflects a mix of:",o:["Plate rifting alone","Climate variability, drought, and upstream irrigation withdrawals","Ocean tides","Volcanic burial"],a:1,t:"Regional Geography",e:"Hydrological balance
-var subjectBanks = {
-  "Mathematics": mathematics,
-  "English Language": english,
-  "Biology": biology,
-  "Chemistry": chemistry,
-  "Physics": physics,
-  "Government": government,
-  "Economics": economics,
-  "Agricultural Science": agric,
-  "Literature in English": literature,
-  "Geography": geography
-};
+
 var civic = [
   {q:"Civic education primarily equips citizens to:",o:["Avoid elections","Understand rights, duties, governance, and participate responsibly","Replace courts","Ignore public laws"],a:1,t:"Foundations",e:"It builds legal literacy, ethical judgment, and informed democratic participation."},
   {q:"A civic duty differs from a fundamental right because a duty is:",o:["Optional in emergencies","An obligation owed by citizens to the state and community","Exclusive to judges","Only for foreigners"],a:1,t:"Rights & Duties",e:"Paying taxes, obeying lawful orders, and respecting others' rights are obligations."},
@@ -1183,20 +1148,7 @@ var computer = [
   {q:"What is a 'cookie' in web browsing?",o:["A CPU register","Small key-value data stored by a browser for sessions, preferences, or tracking","A firewall rule","A BIOS beep"],a:1,t:"Web Tech",e:"Cookies help maintain login state and site settings across requests."},
   {q:"Algorithmic bias in automated systems occurs most often when:",o:["Code compiles fast","Training data or design objectives reflect historical inequities or blind spots","Monitors are IPS","CPUs run cool"],a:1,t:"AI & Society",e:"Auditing data quality, metrics, and human oversight helps mitigate unfair outcomes."}
 ];
-var subjectBanks = {
-  "Mathematics": mathematics,
-  "English Language": english,
-  "Biology": biology,
-  "Chemistry": chemistry,
-  "Physics": physics,
-  "Government": government,
-  "Economics": economics,
-  "Agricultural Science": agric,
-  "Literature in English": literature,
-  "Geography": geography,
-  "Civic Education": civic,
-  "Computer Studies": computer
-};
+
 var crs = [
   {q:"In the Genesis creation accounts, God's command to 'be fruitful and multiply' primarily establishes:",o:["Permission to destroy nature","Human stewardship and responsibility for continuity","Ownership of idols","Exemption from work"],a:1,t:"Creation",e:"Genesis links human blessing with cultivating and caring for creation."},
   {q:"What was the immediate consequence of Adam and Eve's disobedience in Eden?",o:["Immediate immortality","Alienation from God, shame, and expulsion from the garden","Removal of free will","Silence of the prophets"],a:1,t:"The Fall",e:"Disobedience ruptured fellowship with God and introduced moral and relational brokenness."},
