@@ -3940,98 +3940,38 @@ resultMessage.textContent =
     correctAnswer.textContent =
       "Correct answer: " +
       activeQuestions[r].o[activeQuestions[r].a];
-var explanation = document.createElement("p");
+       var explanation = document.createElement("p");
 
-if(activeQuestions[r].e){
-  explanation.textContent =
-    "Explanation: " + activeQuestions[r].e;
-}else{
-
-  var correct = activeQuestions[r].o[activeQuestions[r].a];
-
-  if(currentSubject === "Mathematics"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". Check the calculation carefully and review the mathematical principle used in this question.";
-
-  }else if(currentSubject === "English Language"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". The answer is determined by the meaning, usage, or grammatical rule tested in the question.";
-
-  }else if(currentSubject === "Biology"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This follows the biological principle or concept being tested.";
-
-  }else if(currentSubject === "Chemistry"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This follows the chemical principle, reaction, property, or concept tested.";
-
-  }else if(currentSubject === "Physics"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". Apply the relevant physics law, formula, or principle to understand the answer.";
-
-  }else if(currentSubject === "Government"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This relates to the government, political system, institution, or civic concept tested.";
-
-  }else if(currentSubject === "Economics"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This follows the economic principle or concept being tested.";
-
-  }else if(currentSubject === "Agricultural Science"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This relates to the agricultural principle or farming practice tested.";
-
-  }else if(currentSubject === "Literature in English"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This is based on the literary work, literary device, character, theme, or concept being tested.";
-
-  }else if(currentSubject === "Geography"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This relates to the geographical feature, process, location, or concept tested.";
-
-  }else if(currentSubject === "Civic Education"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This relates to the civic principle, right, duty, responsibility, or concept tested.";
-
-  }else if(currentSubject === "Computer Studies"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This relates to the computer concept, hardware, software, or information technology principle tested.";
-
-  }else if(currentSubject === "CRS"){
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". This relates to the biblical teaching, event, person, or Christian principle tested.";
-
-  }else{
-    explanation.textContent =
-      "Explanation: The correct answer is " + correct +
-      ". Review this question and the related topic to understand the answer.";
-   } else if (currentSubject === "Yoruba") {
-  explanation.textContent =
-    "Explanation: The correct answer is " + correct +
-    ". This relates to the Yorùbá grammar, tone mark, proverb, idiom, oral literature, or cultural concept tested.";
-
-  }
-  }
+    if (activeQuestions[r].e) {
+      explanation.textContent = "Explanation: " + activeQuestions[r].e;
+    } else {
+      var correct = activeQuestions[r].o[activeQuestions[r].a];
+      var fallbackBySubject = {
+        "Mathematics": "Check the calculation carefully and review the mathematical principle used in this question.",
+        "English Language": "The answer is determined by the meaning, usage, or grammatical rule tested in the question.",
+        "Biology": "This follows the biological principle or concept being tested.",
+        "Chemistry": "This follows the chemical principle, reaction, property, or concept tested.",
+        "Physics": "Apply the relevant physics law, formula, or principle to understand the answer.",
+        "Government": "This relates to the government, political system, institution, or civic concept tested.",
+        "Economics": "This follows the economic principle or concept being tested.",
+        "Agricultural Science": "This relates to the agricultural principle or farming practice tested.",
+        "Literature in English": "This is based on the literary work, literary device, character, theme, or concept being tested.",
+        "Geography": "This relates to the geographical feature, process, location, or concept tested.",
+        "Civic Education": "This relates to the civic principle, right, duty, responsibility, or concept tested.",
+        "Computer Studies": "This relates to the computer concept, hardware, software, or information technology principle tested.",
+        "CRS": "This relates to the biblical teaching, event, person, or Christian principle tested.",
+        "Yoruba": "This relates to the Yorùbá grammar, tone mark, proverb, idiom, oral literature, or cultural concept tested."
+      };
+      var note = fallbackBySubject[currentSubject] || "Review this question and the related topic to understand the answer.";
+      explanation.textContent = "Explanation: The correct answer is " + correct + ". " + note;
+    }
 
     var status = document.createElement("p");
 
-    if(answers[r] === activeQuestions[r].a){
+    if (answers[r] === activeQuestions[r].a) {
       status.textContent = "✓ Correct";
       status.style.fontWeight = "bold";
-    }else{
+    } else {
       status.textContent = "✗ Wrong";
       status.style.fontWeight = "bold";
     }
@@ -4046,81 +3986,55 @@ if(activeQuestions[r].e){
   }
 }
 
-
-restartBtn.addEventListener("click", function(){
-quizHomeBtn.addEventListener("click", function(){
-
+function goHome() {
   clearInterval(timerInterval);
-
   quiz.style.display = "none";
   result.style.display = "none";
   home.style.display = "block";
+}
 
-});
-  result.style.display = "none";
-  quiz.style.display = "none";
-  home.style.display = "block";
-
-});
 // Back to Subjects button
-quizHomeBtn.addEventListener("click", function(){
-  clearInterval(timerInterval);
-
-  quiz.style.display = "none";
-  result.style.display = "none";
-  home.style.display = "block";
-});
+quizHomeBtn.addEventListener("click", goHome);
 
 // Restart button
-restartBtn.addEventListener("click", function(){
-  clearInterval(timerInterval);
-
-  result.style.display = "none";
-  quiz.style.display = "none";
-  home.style.display = "block";
-});
+restartBtn.addEventListener("click", goHome);
 
 // Retry button
-retryBtn.addEventListener("click", function(){
+retryBtn.addEventListener("click", function () {
+  clearInterval(timerInterval);
   result.style.display = "none";
 
-  if(currentSubject === "Mathematics"){
-    startQuiz("Mathematics", mathematics);
-  }else if(currentSubject === "English Language"){
-    startQuiz("English Language", english);
-  }else if(currentSubject === "Biology"){
-    startQuiz("Biology", biology);
-  }else if(currentSubject === "Chemistry"){
-    startQuiz("Chemistry", chemistry);
-  }else if(currentSubject === "Physics"){
-    startQuiz("Physics", physics);
-  }else if(currentSubject === "Government"){
-    startQuiz("Government", government);
-  }else if(currentSubject === "Economics"){
-    startQuiz("Economics", economics);
-  }else if(currentSubject === "Agricultural Science"){
-    startQuiz("Agricultural Science", agricultural);
-  }else if(currentSubject === "Literature in English"){
-    startQuiz("Literature in English", literature);
-  }else if(currentSubject === "Geography"){
-    startQuiz("Geography", geography);
-  }else if(currentSubject === "Civic Education"){
-    startQuiz("Civic Education", civic);
-  }else if(currentSubject === "Computer Studies"){
-    startQuiz("Computer Studies", computer);
-  }else if(currentSubject === "CRS"){
-    startQuiz("CRS", crs);
- }else if(currentSubject === "YORUBA"){
-    startQuiz("YORUBA", yoruba);
-}
+  var retryBanks = {
+    "Mathematics": mathematics,
+    "English Language": english,
+    "Biology": biology,
+    "Chemistry": chemistry,
+    "Physics": physics,
+    "Government": government,
+    "Economics": economics,
+    "Agricultural Science": agricultural,
+    "Literature in English": literature,
+    "Geography": geography,
+    "Civic Education": civic,
+    "Computer Studies": computer,
+    "CRS": crs,
+    "Yoruba": yoruba
+  };
+
+  var bank = retryBanks[currentSubject];
+  if (bank) {
+    startQuiz(currentSubject, bank);
+  } else {
+    home.style.display = "block";
+  }
 });
 
 // Show Wrong Answers button
-wrongBtn.addEventListener("click", function(){
+wrongBtn.addEventListener("click", function () {
   var allReviews = reviewBox.children;
 
-  if(wrongBtn.textContent.trim() === "Show Wrong Answers"){
-    for(var i = 0; i < allReviews.length; i++){
+  if (wrongBtn.textContent.trim() === "Show Wrong Answers") {
+    for (var i = 0; i < allReviews.length; i++) {
       allReviews[i].style.display =
         allReviews[i].classList.contains("review-correct")
           ? "none"
@@ -4128,15 +4042,16 @@ wrongBtn.addEventListener("click", function(){
     }
 
     wrongBtn.textContent = "Show All Answers";
-  }else{
-    for(var i = 0; i < allReviews.length; i++){
+  } else {
+    for (var i = 0; i < allReviews.length; i++) {
       allReviews[i].style.display = "block";
     }
 
     wrongBtn.textContent = "Show Wrong Answers";
   }
-});  
+});
 </script>
+
  <script type="module" src="auth.js"></script>
  <script type="module">
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
